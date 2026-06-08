@@ -1,7 +1,7 @@
 import java.util.Scanner;
 
 public class GradeService {
-    private Student[] students = new Student[100];
+    private Student[] students = new Student[100]; //크기가 100인 빈 배열 생성
     private int studentCount = 0; //현재 저장된 학생 수
 
     // 1. 학생 데이터 입력 가능
@@ -73,11 +73,12 @@ public class GradeService {
         System.out.println(" [ 오류 ] 입력하신 학번" + id + "는 저희 시스템에 존재하지 않습니다");
     }
 
-    // 4. 학급 평균 및 통계
+    // 4. 학급 평균 및 통계 기능
     public void printStatics () {
 
         if (studentCount == 0) {
             System.out.println("\'학생 등록\' 먼저 진행 해 주시기 바랍니다!!");
+            return;
         }
 
         double javaSum = 0.0;
@@ -95,9 +96,9 @@ public class GradeService {
         double max = students[0].average;
         Student highStudent = students[0];
         for (int i = 0; i < studentCount; i++) {
-            if (students[i].average < students[i + 1].average) {
-                max = students[i + 1].average;
-                highStudent = students[i + 1];
+            if (max < students[i].average) {
+                max = students[i].average;
+                highStudent = students[i];
             }
         }
 
@@ -122,12 +123,12 @@ public class GradeService {
         System.out.println("\t -파이썬 언어 점수 : " + pythonAverage + "점");
 
         System.out.println(" ★ 2. 영광의 얼굴 (최고 득점자)");
-        System.out.println("\t -이름 : " + highStudent + " (평균 " + max + " 점)");
+        System.out.println("\t -이름 : " + highStudent.name + " (평균 " + max + " 점)");
 
         System.out.println("★ 3. 과목별 낙제자 (F학점) 수");
         System.out.println("\t -자바 언어 : " + javaBadScore + " 명");
         System.out.println("\t -파이썬 언어 : " + pythonScore + " 명");
 
-        System.out.println(" [ 통계 ] 레포트 생성이 완료 되었습니다");
+        System.out.println(" [ 통계 ] 레포트 생성이 완료 되었습니다 ");
     }
 }
